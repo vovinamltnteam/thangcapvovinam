@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Thống Điều Hành & Chấm Thi Thăng Cấp Vovinam</title>
+  <style>
+    :root {
+      --vovinam-blue: #003399;
+      --vovinam-blue-dark: #002266;
+      --vovinam-blue-light: #e6eefc;
+      --vovinam-yellow: #ffcc00;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.4; }
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, var(--vovinam-blue), var(--vovinam-blue-dark));
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      border-bottom: 5px solid var(--vovinam-yellow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .header-title h1 { margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .header-title p { margin: 6px 0 0; font-size: 13.5px; color: #dbeafe; }
+    .pass-setting {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .pass-setting input {
+      width: 62px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: none;
+      text-align: center;
+      font-weight: 700;
+      color: var(--vovinam-blue-dark);
+    }
+
+    /* THẺ THỐNG KÊ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--vovinam-blue);
+    }
+    .stat-card.pass { border-left-color: var(--success); }
+    .stat-card.fail { border-left-color: var(--danger); }
+    .stat-card.avg { border-left-color: var(--vovinam-yellow); }
+    .stat-label { font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .stat-value { font-size: 26px; font-weight: 800; margin-top: 4px; color: var(--text); }
+
+    /* CARD CHUNG */
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--vovinam-blue);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* FORM THÊM THÍ SINH */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1.2fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 900px) {
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--vovinam-blue);
+      box-shadow: 0 0 0 3px rgba(0, 51, 153, 0.12);
+    }
+
+    /* NÚT BẤM */
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: var(--vovinam-blue); color: #fff; }
+    .btn-primary:hover { background: var(--vovinam-blue-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); padding: 6px 10px; font-size: 12px; }
+    .btn-danger-soft:hover { background: #fecaca; }
+
+    /* TOOLBAR TÌM KIẾM & LỌC */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    .filters input { max-width: 240px; }
+    .filters select { max-width: 170px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* BẢNG CHẤM ĐIỂM */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 560px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--vovinam-blue-light);
+      color: var(--vovinam-blue-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 12px 8px;
+      text-align: center;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    tbody td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    tbody tr:hover td { background: #f8fafc; }
+    td.name-col { text-align: left; font-weight: 600; color: var(--text); }
+    td.sub-text { font-size: 12px; color: var(--muted); display: block; font-weight: 400; }
+
+    .score-input {
+      width: 62px;
+      padding: 6px 4px;
+      text-align: center;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .score-input.low { border-color: #f87171; background: #fef2f2; color: var(--danger); }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-pass { background: var(--success-bg); color: #166534; }
+    .badge-fail { background: var(--danger-bg); color: #991b1b; }
+    .badge-belt { background: #eff6ff; color: var(--vovinam-blue); border: 1px solid #bfdbfe; }
+
+    .empty-state { text-align: center; padding: 36px; color: var(--muted); font-size: 14px; }
+
+    /* THÔNG BÁO (TOAST) */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      transform: translateY(10px);
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* TỐI ƯU KHI IN ẤN / XUẤT PDF */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .actions, .btn-danger-soft, #addCard, .filters, .pass-setting { display: none !important; }
+      .card { box-shadow: none; padding: 0; margin-bottom: 12px; }
+      .table-wrap { max-height: none; overflow: visible; border: none; }
+      table { min-width: 100%; border: 1px solid #000; }
+      th, td { border: 1px solid #000 !important; color: #000 !important; padding: 6px !important; }
+      .score-input { border: none; background: transparent; width: auto; }
+      .header { background: #fff !important; color: #000 !important; border: none; border-bottom: 2px solid #000; padding: 10px 0; }
+      .header-title p { color: #333 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-title">
+        <h1>Hệ Thống Điều Hành &amp; Chấm Thi Thăng Cấp Vovinam</h1>
+        <p>Quản lý danh sách võ sinh • Chấm điểm trực tiếp • Tự động lưu &amp; Xuất báo cáo</p>
+      </div>
+      <div class="pass-setting">
+        <span>Điểm chuẩn Đạt:</span>
+        <input type="number" id="passThreshold" min="0" max="40" step="0.5" value="24" />
+        <span>/ 40</span>
+      </div>
+    </header>
+
+    <!-- THỐNG KÊ -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Tổng võ sinh</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card pass">
+        <div class="stat-label">Số lượng Đạt</div>
+        <div class="stat-value" id="statPass" style="color: var(--success);">0</div>
+      </div>
+      <div class="stat-card fail">
+        <div class="stat-label">Chưa đạt</div>
+        <div class="stat-value" id="statFail" style="color: var(--danger);">0</div>
+      </div>
+      <div class="stat-card avg">
+        <div class="stat-label">Điểm trung bình</div>
+        <div class="stat-value" id="statAvg">0.0</div>
+      </div>
+    </section>
+
+    <!-- THÊM THÍ SINH -->
+    <section class="card" id="addCard">
+      <h2 class="card-title">➕ Thêm thí sinh dự thi</h2>
+      <form id="addForm" class="form-grid">
+        <div>
+          <label for="fullName">Họ và tên võ sinh</label>
+          <input type="text" id="fullName" placeholder="VD: Nguyễn Văn A" required />
+        </div>
+        <div>
+          <label for="club">Đơn vị / CLB</label>
+          <input type="text" id="club" placeholder="VD: CLB Thiên Kim" required />
+        </div>
+        <div>
+          <label for="targetBelt">Cấp đai dự thi</label>
+          <select id="targetBelt">
+            <option value="Lam đai">Lam đai</option>
+            <option value="Lam đai nhất">Lam đai nhất</option>
+            <option value="Lam đai nhị">Lam đai nhị</option>
+            <option value="Lam đai tam">Lam đai tam</option>
+            <option value="Hoàng đai">Hoàng đai</option>
+          </select>
+        </div>
+        <div>
+          <label for="note">Số báo danh / Ghi chú</label>
+          <input type="text" id="note" placeholder="VD: SBD 01" />
+        </div>
+        <div>
+          <button type="submit" class="btn-primary" style="width: 100%; height: 39px;">Thêm vào danh sách</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- BẢNG CHẤM ĐIỂM -->
+    <section class="card">
+      <div class="toolbar">
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="🔍 Tìm tên, CLB, SBD..." />
+          <select id="filterBelt">
+            <option value="">Tất cả cấp đai</option>
+            <option value="Lam đai">Lam đai</option>
+            <option value="Lam đai nhất">Lam đai nhất</option>
+            <option value="Lam đai nhị">Lam đai nhị</option>
+            <option value="Lam đai tam">Lam đai tam</option>
+            <option value="Hoàng đai">Hoàng đai</option>
+          </select>
+          <select id="filterStatus">
+            <option value="">Tất cả kết quả</option>
+            <option value="pass">Chỉ ĐẠT</option>
+            <option value="fail">Chỉ CHƯA ĐẠT</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button onclick="window.print()" class="btn-outline">🖨️ In / Lưu PDF</button>
+          <button onclick="exportToCSV()" class="btn-success">📥 Xuất Excel (CSV)</button>
+          <button onclick="clearAllData()" class="btn-danger-soft">🗑️ Xóa toàn bộ</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 48px;">STT</th>
+              <th style="text-align: left;">Họ và tên</th>
+              <th>Đơn vị / CLB</th>
+              <th>Cấp đai thi</th>
+              <th>Cơ bản<br>(/10)</th>
+              <th>Quyền<br>(/10)</th>
+              <th>Song luyện<br>(/10)</th>
+              <th>Lý thuyết<br>(/10)</th>
+              <th>Tổng điểm<br>(/40)</th>
+              <th>Kết quả</th>
+              <th class="no-print">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'vovinam_exam_pro_2026';
+    const THRESHOLD_KEY = 'vovinam_pass_threshold_2026';
+
+    let passThreshold = parseFloat(localStorage.getItem(THRESHOLD_KEY)) || 24;
+    let candidates = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+      { id: 1, name: 'Trần Minh Quân', club: 'CLB Thiên Kim', belt: 'Lam đai nhất', note: 'SBD 01', cb: 7.5, quyen: 8, sl: 7, lt: 8 },
+      { id: 2, name: 'Lê Thảo Vy', club: 'CLB Thiên Kim', belt: 'Lam đai', note: 'SBD 02', cb: 5.5, quyen: 6, sl: 5, lt: 6.5 }
+    ];
+
+    document.getElementById('passThreshold').value = passThreshold;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(candidates));
+    }
+
+    function calculate(c) {
+      const total = (Number(c.cb) || 0) + (Number(c.quyen) || 0) + (Number(c.sl) || 0) + (Number(c.lt) || 0);
+      return { total, isPass: total >= passThreshold };
+    }
+
+    function updateStats() {
+      const totalCount = candidates.length;
+      let passCount = 0;
+      let sumScores = 0;
+
+      candidates.forEach(c => {
+        const res = calculate(c);
+        if (res.isPass) passCount++;
+        sumScores += res.total;
+      });
+
+      document.getElementById('statTotal').textContent = totalCount;
+      document.getElementById('statPass').textContent = passCount;
+      document.getElementById('statFail').textContent = totalCount - passCount;
+      document.getElementById('statAvg').textContent = totalCount ? (sumScores / totalCount).toFixed(1) : '0.0';
+    }
+
+    function renderTable() {
+      const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+      const beltFilter = document.getElementById('filterBelt').value;
+      const statusFilter = document.getElementById('filterStatus').value;
+      const tbody = document.getElementById('tableBody');
+
+      const filtered = candidates.filter(c => {
+        const matchKey = !keyword ||
+          c.name.toLowerCase().includes(keyword) ||
+          c.club.toLowerCase().includes(keyword) ||
+          (c.note && c.note.toLowerCase().includes(keyword));
+        const matchBelt = !beltFilter || c.belt === beltFilter;
+        const { isPass } = calculate(c);
+        const matchStatus = !statusFilter ||
+          (statusFilter === 'pass' && isPass) ||
+          (statusFilter === 'fail' && !isPass);
+        return matchKey && matchBelt && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="empty-state">Không tìm thấy thí sinh phù hợp.</td></tr>`;
+        updateStats();
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((c, i) => {
+        const { total, isPass } = calculate(c);
+        const scoreCell = (field, val) => `
+          <td>
+            <input type="number" step="0.5" min="0" max="10" value="${val}"
+              class="score-input ${Number(val) < 5 ? 'low' : ''}"
+              onchange="updateScore(${c.id}, '${field}', this.value)" />
+          </td>`;
+
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td class="name-col">
+              ${c.name}
+              ${c.note ? `<span class="sub-text">${c.note}</span>` : ''}
+            </td>
+            <td>${c.club}</td>
+            <td><span class="badge badge-belt">${c.belt}</span></td>
+            ${scoreCell('cb', c.cb)}
+            ${scoreCell('quyen', c.quyen)}
+            ${scoreCell('sl', c.sl)}
+            ${scoreCell('lt', c.lt)}
+            <td><strong style="font-size: 15px;">${total.toFixed(1)}</strong></td>
+            <td><span class="badge ${isPass ? 'badge-pass' : 'badge-fail'}">${isPass ? 'ĐẠT' : 'CHƯA ĐẠT'}</span></td>
+            <td class="no-print">
+              <button class="btn-danger-soft" onclick="deleteCandidate(${c.id})">Xóa</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      updateStats();
+    }
+
+    document.getElementById('addForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      candidates.unshift({
+        id: Date.now(),
+        name: document.getElementById('fullName').value.trim(),
+        club: document.getElementById('club').value.trim(),
+        belt: document.getElementById('targetBelt').value,
+        note: document.getElementById('note').value.trim(),
+        cb: 0, quyen: 0, sl: 0, lt: 0
+      });
+      saveData();
+      renderTable();
+      this.reset();
+      showToast('Đã thêm thí sinh mới');
+    });
+
+    function updateScore(id, field, value) {
+      const target = candidates.find(c => c.id === id);
+      if (!target) return;
+      let num = parseFloat(value);
+      if (isNaN(num) || num < 0) num = 0;
+      if (num > 10) num = 10;
+      target[field] = num;
+      saveData();
+      renderTable();
+      showToast('Đã lưu điểm tự động');
+    }
+
+    function deleteCandidate(id) {
+      if (!confirm('Bạn có chắc muốn xóa võ sinh này khỏi danh sách?')) return;
+      candidates = candidates.filter(c => c.id !== id);
+      saveData();
+      renderTable();
+      showToast('Đã xóa thí sinh');
+    }
+
+    function clearAllData() {
+      if (!confirm('CẢNH BÁO: Xóa toàn bộ danh sách và điểm thi hiện tại?')) return;
+      candidates = [];
+      saveData();
+      renderTable();
+      showToast('Đã xóa toàn bộ dữ liệu');
+    }
+
+    function exportToCSV() {
+      let csv = '\uFEFFSTT,Họ và tên,Ghi chú/SBD,Đơn vị,Cấp đai thi,Cơ bản,Quyền,Song luyện,Lý thuyết,Tổng điểm,Kết quả\n';
+      candidates.forEach((c, i) => {
+        const { total, isPass } = calculate(c);
+        csv += `${i + 1},"${c.name}","${c.note || ''}","${c.club}","${c.belt}",${c.cb},${c.quyen},${c.sl},${c.lt},${total.toFixed(1)},${isPass ? 'ĐẠT' : 'CHƯA ĐẠT'}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'ket-qua-cham-thi-vovinam-2026.csv';
+      link.click();
+      showToast('Đã xuất file Excel (CSV)');
+    }
+
+    document.getElementById('passThreshold').addEventListener('change', function() {
+      passThreshold = Math.min(40, Math.max(0, parseFloat(this.value) || 0));
+      this.value = passThreshold;
+      localStorage.setItem(THRESHOLD_KEY, passThreshold);
+      renderTable();
+      showToast(`Đã cập nhật điểm chuẩn Đạt: ${passThreshold}`);
+    });
+
+    ['searchInput', 'filterBelt', 'filterStatus'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTable);
+      document.getElementById(id).addEventListener('change', renderTable);
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
